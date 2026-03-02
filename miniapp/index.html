@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Mini App</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: var(--tg-theme-bg-color, #ffffff);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
+                   "Helvetica Neue", Arial, sans-serif;
+      padding: 24px;
+    }
+
+    .content {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+    }
+
+    .start-btn {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
+                   "Helvetica Neue", Arial, sans-serif;
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: -0.4px;
+      color: #ffffff;
+      background: #007AFF;
+      border: none;
+      border-radius: 14px;
+      padding: 16px 48px;
+      cursor: pointer;
+      width: 100%;
+      max-width: 320px;
+      transition: opacity 0.15s ease, transform 0.1s ease;
+      -webkit-tap-highlight-color: transparent;
+      box-shadow: 0 4px 16px rgba(0, 122, 255, 0.35);
+    }
+
+    .start-btn:active { opacity: 0.75; transform: scale(0.97); }
+    .start-btn:hover  { opacity: 0.92; }
+
+    footer {
+      padding-bottom: 16px;
+      font-size: 12px;
+      color: var(--tg-theme-hint-color, #8e8e93);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="content">
+    <button class="start-btn" onclick="handleStart()">Начать</button>
+  </div>
+
+  <footer>© 2026 &nbsp;Claude Sonnet 4.6 Extended</footer>
+
+  <script>
+    const tg = window.Telegram?.WebApp;
+    if (tg) {
+      tg.ready();
+      tg.expand();
+      if (tg.colorScheme === 'dark') {
+        document.querySelector('.start-btn').style.background = '#0A84FF';
+      }
+    }
+
+    function handleStart() {
+      if (tg) {
+        tg.HapticFeedback?.impactOccurred('medium');
+        tg.showAlert('Добро пожаловать! 👋');
+      } else {
+        alert('Добро пожаловать! 👋');
+      }
+    }
+  </script>
+</body>
+</html>
